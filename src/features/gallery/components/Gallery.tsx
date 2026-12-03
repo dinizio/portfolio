@@ -1,9 +1,9 @@
 import React from "react";
-import { listGalleryQueryService } from "@/contexts/gallery/application/internal/queryservices/list-gallery.query-service";
-import { PostContent } from "@/contexts/blog/interfaces/components/post-content";
+import { listGallery } from "@/features/gallery/loaders";
+import { PostContent } from "@/components/PostContent";
 
 export function Gallery() {
-  const galleryItems = listGalleryQueryService();
+  const galleryItems = listGallery();
 
   return (
     <main className="flex-1 flex flex-col justify-start p-6">

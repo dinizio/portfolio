@@ -1,8 +1,8 @@
 import React from "react";
-import { Workspace } from "@/contexts/blog/interfaces/components/workspace";
-import { Header } from "@/contexts/shared/interfaces/components/header";
-import { Footer } from "@/contexts/shared/interfaces/components/footer";
-import { Gallery } from "@/contexts/gallery/interfaces/components/gallery";
+import { Workspace } from "@/components/Workspace";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { Gallery } from "@/features/gallery/components/Gallery";
 
 export default function GalleryPage() {
   return (

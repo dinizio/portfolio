@@ -1,5 +1,5 @@
 import React from "react";
-import { GitHub } from "@/contexts/shared/interfaces/components/icons/github";
+import { GitHub } from "@/components/icons/GitHub";
 
 export function Footer() {
   return (

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { listPostsQueryService } from "@/contexts/blog/application/internal/queryservices/list-posts.query-service";
+import { listPosts } from "@/features/blog/loaders";
 
 export function PostList() {
-  const posts = listPostsQueryService({ status: "published" });
+  const posts = listPosts({ status: "published" });
 
   return (
     <div className="w-full flex flex-col gap-6 p-6">

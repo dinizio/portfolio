@@ -1,10 +1,10 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
-import { Workspace } from "@/contexts/blog/interfaces/components/workspace";
-import { Header } from "@/contexts/shared/interfaces/components/header";
-import { Footer } from "@/contexts/shared/interfaces/components/footer";
-import { PostContent } from "@/contexts/blog/interfaces/components/post-content";
-import type { PostDetail } from "@/contexts/blog/interfaces/resources/post-detail";
+import { Workspace } from "@/components/Workspace";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { PostContent } from "@/components/PostContent";
+import type { PostDetail } from "@/features/blog/post-detail";
 
 interface PostDetailViewProps {
   post: PostDetail;

@@ -1,9 +1,9 @@
 import { Suspense } from "react";
-import { Workspace } from "@/contexts/blog/interfaces/components/workspace";
-import { Header } from "@/contexts/shared/interfaces/components/header";
-import { Footer } from "@/contexts/shared/interfaces/components/footer";
-import { PostList } from "@/contexts/blog/interfaces/components/post-list";
-import { Spinner } from "@/contexts/shared/interfaces/components/ui/spinner";
+import { Workspace } from "@/components/Workspace";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { PostList } from "@/features/blog/components/PostList";
+import { Spinner } from "@/components/ui/spinner";
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 

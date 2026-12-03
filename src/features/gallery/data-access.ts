@@ -3,7 +3,7 @@ import "server-only";
 import fs from "fs";
 import path from "path";
 import yaml from "js-yaml";
-import type { GalleryItem } from "@/contexts/gallery/interfaces/resources/gallery-item";
+import type { GalleryItem } from "@/features/gallery/gallery-item";
 
 const GALLERY_DIR = path.join(process.cwd(), "database", "gallery");
 

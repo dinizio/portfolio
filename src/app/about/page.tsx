@@ -1,8 +1,8 @@
 import React from "react";
-import { Workspace } from "@/contexts/blog/interfaces/components/workspace";
-import { Header } from "@/contexts/shared/interfaces/components/header";
-import { Footer } from "@/contexts/shared/interfaces/components/footer";
-import { About } from "@/contexts/about/interfaces/components/about";
+import { Workspace } from "@/components/Workspace";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { About } from "@/features/about/components/About";
 
 export default function AboutPage() {
   return (
