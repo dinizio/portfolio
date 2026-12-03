@@ -9,6 +9,7 @@
         "@tailwindcss/typography": "^0.5.20",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
+        "js-yaml": "^4.1.0",
         "lucide-react": "^1.20.0",
         "marked": "^18.0.5",
         "marked-gfm-heading-id": "^4.1.4",

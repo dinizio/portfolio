@@ -5,7 +5,8 @@ import type { PostDetail } from "./post-detail";
 import type { PostSummary } from "./post-summary";
 
 export function getPost(query: { uuid: string }): PostDetail | null {
-  return getPostByUuid(query.uuid);
+  const post = getPostByUuid(query.uuid);
+  return post?.status === "published" ? post : null;
 }
 
 export function listPosts(query: { status?: "published" | "draft" } = {}): PostSummary[] {

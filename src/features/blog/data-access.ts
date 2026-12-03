@@ -39,7 +39,7 @@ export function listPostSummaries(): PostSummary[] {
         uuid: String(data.uuid ?? ""),
         title: String(data.title ?? ""),
         tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
-        status: data.status === "draft" ? "draft" : "published",
+        status: data.status === "published" ? "published" : "draft",
         publishedAt: data.publishedAt ? String(data.publishedAt) : "",
         readingTime: calculateReadingTime(content),
       } satisfies PostSummary;
@@ -59,12 +59,12 @@ export function getPostByUuid(uuid: string): PostDetail | null {
     const raw = fs.readFileSync(path.join(POSTS_DIR, file), "utf-8");
     const { data, content } = parsePost(raw);
 
-    if (String(data.uuid ?? "") === uuid) {
+    if (String(data.uuid ?? "") === uuid && data.status === "published") {
       return {
         uuid: String(data.uuid ?? ""),
         title: String(data.title ?? ""),
         tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
-        status: data.status === "draft" ? "draft" : "published",
+        status: data.status === "published" ? "published" : "draft",
         publishedAt: data.publishedAt ? String(data.publishedAt) : "",
         readingTime: calculateReadingTime(content),
         content,
