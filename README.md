@@ -39,4 +39,4 @@ GitHub Actions uses Bun 1.3.13 and runs `bun install --frozen-lockfile` and the 
 
 Missing and draft posts return HTTP 404 and render Next.js’s not-found page with `noindex`. Blog routes have no route-level loading boundary so the status can be determined before streaming; their content-level loading fallback remains.
 
-`railpack.json` configures the Node provider with Node 24.22.1 and Bun 1.3.13, and starts the application on port 49182. Before deployment, verify that port 49182 is available on the Dokploy server where required, and configure the Dokploy service and proxy to route to the application port. Local availability does not establish server availability.
+`railpack.json` configures the Node provider with Node 24.22.1 and Bun 1.3.13, and starts the application on port 49160. Before deployment, verify that port 49160 is available on the Dokploy server where required, and configure the Dokploy service and proxy to route to the application port. Local availability does not establish server availability.

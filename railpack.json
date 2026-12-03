@@ -7,8 +7,8 @@
   },
   "deploy": {
     "variables": {
-      "PORT": "49182"
+      "PORT": "49160"
     },
-    "startCommand": "bun run start -- --port 49182"
+    "startCommand": "bun run start -- --port 49160"
   }
 }
