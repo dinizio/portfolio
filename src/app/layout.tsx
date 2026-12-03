@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { getSiteUrl } from "@/lib/site-url";
 import { EB_Garamond } from "next/font/google";
 import { cn } from "@/lib/utils";
 
@@ -9,7 +10,8 @@ const ebGaramond = EB_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "Mateo Aleman's Blog",
+  metadataBase: getSiteUrl(),
+  title: { default: "Mateo Aleman's Blog", template: "%s | Mateo Aleman" },
   description: "Mateo Aleman's Portfolio and Blog",
 };
 

@@ -1,0 +1,32 @@
+import React from "react";
+import { ProfileImage } from "./ProfileImage";
+
+const BIOGRAPHY_PARAGRAPHS = [
+  "I’m a Software Engineering student at Universidad Peruana de Ciencias Aplicadas (UPC), with a strong interest in low-level programming, operating systems, and software architecture.",
+  "My curiosity about technology has driven me to explore how systems work internally, from programming languages and memory management to Linux system administration.",
+  "Through self-directed learning and hands-on experimentation, I aim to deepen my technical knowledge and build efficient, secure, and maintainable software.",
+];
+
+export function About() {
+  return (
+    <main className="flex-1 px-6 py-8">
+      <article className="mx-auto flex w-full max-w-4xl flex-col gap-8 py-4">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          About Me
+        </h1>
+
+        <section className="text-lg font-light leading-relaxed text-foreground hyphens-auto text-justify">
+          <div className="mb-8 lg:float-right lg:ml-8 lg:mb-4 lg:w-[280px] lg:shrink-0">
+            <ProfileImage className="mx-auto w-full max-w-[320px] aspect-[1017/1342] lg:max-w-none" />
+          </div>
+
+          <div className="space-y-6">
+            {BIOGRAPHY_PARAGRAPHS.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+      </article>
+    </main>
+  );
+}
