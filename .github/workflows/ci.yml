@@ -33,8 +33,18 @@ jobs:
             try {
               const url = new URL(process.env.DOKPLOY_WEBHOOK_URL);
               if (url.protocol !== 'https:' || url.username || url.password) throw new Error();
-              const response = await fetch(url, { method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(30000) });
-              if (response.status !== 200 && response.status !== 201) throw new Error();
+              const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-GitHub-Event': 'push' },
+                body: JSON.stringify({ ref: process.env.GITHUB_REF }),
+                redirect: 'manual',
+                signal: AbortSignal.timeout(30000),
+              });
+              if (response.status !== 200 && response.status !== 201) {
+                console.error(`Dokploy webhook returned HTTP ${response.status}.`);
+                process.exitCode = 1;
+                return;
+              }
               console.log('Deployment webhook accepted.');
             } catch {
               console.error('Deployment webhook failed or was not configured.');
