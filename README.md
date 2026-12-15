@@ -35,7 +35,7 @@ Set `SITE_URL` to the public site's HTTP(S) origin (for example, `https://exampl
 
 ## CI and deployment
 
-GitHub Actions uses Bun 1.3.13 and runs `bun install --frozen-lockfile` and the production build (including Next.js TypeScript checks) on pushes and pull requests. Configure the repository Actions secret `DOKPLOY_WEBHOOK_URL` with the HTTPS Dokploy deployment webhook. After the build succeeds, pushes to `main` or `master` trigger the webhook; redirects and statuses other than 200/201 fail. The webhook does not guarantee that Dokploy deploys the validated SHA: a later push can cause a different revision to be deployed. A guarantee requires deploying the validated SHA or an immutable artifact. The webhook URL is a secret: do not commit it or put it in `SITE_URL`. Webhook acceptance only confirms receipt, not deployment completion or service health; verify the deployment and critical pages separately in Dokploy and have a rollback plan. Pull requests never deploy.
+GitHub Actions uses Bun 1.3.13 and runs `bun install --frozen-lockfile` and the production build (including Next.js TypeScript checks) on pushes and pull requests. No automatic deployment is configured; Comin/Nixfleet integration is pending.
 
 Missing and draft posts return HTTP 404 and render Next.js’s not-found page with `noindex`. Blog routes have no route-level loading boundary so the status can be determined before streaming; their content-level loading fallback remains.
 

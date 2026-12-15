@@ -25,7 +25,7 @@
               substituteInPlace src/app/layout.tsx \
                 --replace-fail 'import { EB_Garamond } from "next/font/google";' 'import localFont from "next/font/local";' \
                 --replace-fail 'const ebGaramond = EB_Garamond({' 'const ebGaramond = localFont({' \
-                --replace-fail '  subsets: ["latin"],' '  src: "./eb-garamond.ttf",'
+                --replace-fail '  subsets: ["latin"],' '  src: "./eb-garamond.ttf", weight: "400 800",'
             '';
             installPhase = ''
               runHook preInstall
