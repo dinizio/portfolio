@@ -9,7 +9,7 @@ jobs:
     name: Tell nixfleet
     runs-on: ubuntu-latest
     steps:
-      - name: Ask nixfleet to update the pin
+      - name: Ask nixfleet to update this project
         env:
           TOKEN: ${{ secrets.NIX_GITHUB_TOKEN }}
         run: |
@@ -17,4 +17,4 @@ jobs:
             -H "Authorization: Bearer $TOKEN" \
             -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/09641061/nixfleet/dispatches \
-            -d '{"event_type":"portfolio"}'
+            -d '{"event_type":"azusa-project","client_payload":{"input":"portfolio"}}'
