@@ -35,7 +35,7 @@ Set `SITE_URL` to the public site's HTTP(S) origin (for example, `https://exampl
 
 ## CI and deployment
 
-GitHub Actions uses Bun 1.3.13 and runs `bun install --frozen-lockfile` and the production build (including Next.js TypeScript checks) on pushes and pull requests. No automatic deployment is configured; Comin/Nixfleet integration is pending.
+GitHub Actions uses Bun 1.3.13 and runs `bun install --frozen-lockfile` and the production build (including Next.js TypeScript checks) on pushes and pull requests. Deployment is handled by Nixfleet: its `Azusa projects` workflow refreshes the `portfolio` flake pin and Lauren deploys the resulting commit.
 
 Missing and draft posts return HTTP 404 and render Next.js’s not-found page with `noindex`. Blog routes have no route-level loading boundary so the status can be determined before streaming; their content-level loading fallback remains.
 
