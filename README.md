@@ -1,6 +1,6 @@
 # Portfolio
 
-Next.js App Router portfolio with a blog, gallery and about page. Content is stored as Markdown in `database/post/` and `database/gallery/`.
+Next.js App Router portfolio with a blog and about page. Content is stored as Markdown in `database/post/`.
 
 ## Development
 
@@ -13,11 +13,11 @@ bun run build
 ## Structure
 
 - `src/app/`: routes, global layout, styles and loading UI.
-- `src/features/blog/`, `src/features/gallery/` and `src/features/about/`: feature-specific components and types. Blog and gallery isolate filesystem access in server-only `data-access.ts` modules and expose loaders to the UI.
+- `src/features/blog/` and `src/features/about/`: feature-specific components and types. The blog isolates filesystem access in a server-only `data-access.ts` module and exposes loaders to the UI.
 - `src/components/`: shared layout, Markdown rendering and UI primitives.
 - `src/lib/`: shared utilities.
 
-The existing URLs are `/`, `/about`, `/gallery`, and `/blog/[id]`.
+The existing URLs are `/`, `/about`, and `/blog/[id]`.
 
 
 TODO:

@@ -13,11 +13,6 @@ export function Header() {
             About
           </Button>
         </Link>
-        <Link href="/gallery">
-          <Button variant="ghost" className="text-foreground hover:text-foreground text-sm px-2">
-            Gallery
-          </Button>
-        </Link>
       </div>
     </header>
   );
