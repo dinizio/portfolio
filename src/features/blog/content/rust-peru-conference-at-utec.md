@@ -1,6 +1,8 @@
 ---
 uuid: a8d5e821-6b2c-4f7f-bb8e-04664cdcf12b
 title: Rust Peru Conference at UTEC
+description: A recap of speaking about Rust, FOSS, and foundational language concepts at the Rust Peru Conference hosted at UTEC in Lima.
+image: https://res.cloudinary.com/dhwxayqeg/image/upload/v1781919676/912cbef1-5783-4c62-a8a4-6fa6d5ee59dc.png
 tags:
   - rust
   - conference

@@ -1,6 +1,7 @@
 ---
 uuid: 2d83377f-1e6f-4083-a36f-99aba059bf56
 title: GitFlow for Noobies
+description: A beginner-friendly guide to Git, GitFlow branches, commits, and why version control makes software collaboration easier.
 tags:
   - git
   - workflow

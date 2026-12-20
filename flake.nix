@@ -30,7 +30,9 @@
             installPhase = ''
               runHook preInstall
               mkdir -p $out/share/portfolio $out/bin
-              cp -r .next node_modules database package.json next.config.ts $out/share/portfolio/
+              cp -r .next node_modules package.json next.config.ts $out/share/portfolio/
+              mkdir -p $out/share/portfolio/src/features/blog
+              cp -r src/features/blog/content $out/share/portfolio/src/features/blog/
               if [ -d public ]; then cp -r public $out/share/portfolio/; fi
               mkdir -p $out/share/portfolio/.next/cache
               ln -s ../share/portfolio/node_modules/next/dist/bin/next $out/bin/portfolio
