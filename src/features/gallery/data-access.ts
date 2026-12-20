@@ -32,9 +32,21 @@ export function listGalleryItems(): GalleryItem[] {
       const raw = fs.readFileSync(path.join(GALLERY_DIR, file), "utf-8");
       const { data, content } = parseGalleryItem(raw);
 
+      const plainText = content
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+        .replace(/[*_`>#-]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
       return {
         uuid: String(data.uuid ?? ""),
         title: String(data.title ?? ""),
+        description:
+          typeof data.description === "string" && data.description.trim()
+            ? data.description.trim()
+            : `${plainText.slice(0, 157).trimEnd()}${plainText.length > 160 ? "..." : ""}`,
+        image: typeof data.image === "string" ? data.image : "",
         date: String(data.date ?? ""),
         content: content.replace(/\.\.\/\.\.\/public\//g, "/"),
       } satisfies GalleryItem;

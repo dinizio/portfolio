@@ -3,6 +3,14 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { getPost } from "@/features/blog/loaders";
 import { PostDetailView } from "@/features/blog/components/PostDetailView";
+import { StructuredData } from "@/components/StructuredData";
+import {
+  AUTHOR,
+  absoluteUrl,
+  buildPageMetadata,
+  buildPublisherJsonLd,
+  toIsoDate,
+} from "@/lib/seo";
 
 type Params = Promise<{ id: string }>;
 
@@ -11,9 +19,24 @@ interface BlogPostPageProps {
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
-  const post = getPost({ uuid: (await params).id });
-  if (!post) return { title: "Post not found", robots: { index: false } };
-  return { title: post.title, description: `Read ${post.title} by Mateo Aleman.` };
+  const { id } = await params;
+  const post = getPost({ uuid: id });
+  if (!post) return { title: "Post not found", robots: { index: false, follow: false } };
+
+  const publishedTime = toIsoDate(post.publishedAt);
+  const modifiedTime = toIsoDate(post.updatedAt || post.publishedAt);
+
+  return buildPageMetadata({
+    title: post.title,
+    description: post.description,
+    path: `/blog/${encodeURIComponent(post.uuid)}`,
+    type: "article",
+    publishedTime,
+    modifiedTime,
+    tags: post.tags,
+    keywords: post.tags,
+    leadingImage: post.image || undefined,
+  });
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -26,6 +49,54 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
+  const pageUrl = absoluteUrl(`/blog/${encodeURIComponent(post.uuid)}`);
+  const imageUrl = post.image || absoluteUrl(`/og?title=${encodeURIComponent(post.title)}`);
+  const publishedTime = toIsoDate(post.publishedAt);
+  const modifiedTime = toIsoDate(post.updatedAt || post.publishedAt);
+
+  const blogPosting = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    ...(imageUrl ? { image: [imageUrl] } : {}),
+    ...(publishedTime ? { datePublished: publishedTime } : {}),
+    ...(modifiedTime ? { dateModified: modifiedTime } : {}),
+    ...(pageUrl ? { mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl } } : {}),
+    author: {
+      "@type": "Person",
+      name: AUTHOR.name,
+      ...(absoluteUrl("/about") ? { url: absoluteUrl("/about") } : {}),
+    },
+    publisher: buildPublisherJsonLd(),
+    ...(post.tags.length > 0 ? { keywords: post.tags } : {}),
+    inLanguage: "en",
+  };
+
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        ...(absoluteUrl("/") ? { item: absoluteUrl("/") } : {}),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: post.title,
+        ...(pageUrl ? { item: pageUrl } : {}),
+      },
+    ],
+  };
+
   // Delegate all presentation and formatting to the bounded context interface component
-  return <PostDetailView post={post} />;
+  return (
+    <>
+      <StructuredData data={[blogPosting, breadcrumbs]} />
+      <PostDetailView post={post} />
+    </>
+  );
 }

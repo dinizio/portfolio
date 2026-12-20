@@ -25,6 +25,49 @@ function calculateReadingTime(content: string): string {
   return `${minutes} min read`;
 }
 
+function deriveDescription(content: string): string {
+  const plainText = content
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`[^`]*`/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^\s*[-*+]\s+/gm, "")
+    .replace(/^\s*>\s?/gm, "")
+    .replace(/^\s*\|.*\|\s*$/gm, " ")
+    .replace(/[*_~]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (plainText.length <= 160) return plainText;
+  return `${plainText.slice(0, 157).trimEnd()}...`;
+}
+
+function buildPostDetail(file: string): PostDetail | null {
+  const raw = fs.readFileSync(path.join(POSTS_DIR, file), "utf-8");
+  const { data, content } = parsePost(raw);
+  const uuid = String(data.uuid ?? "");
+  if (!uuid) return null;
+
+  const publishedAt = data.publishedAt ? String(data.publishedAt) : "";
+  const description =
+    typeof data.description === "string" && data.description.trim()
+      ? data.description.trim()
+      : deriveDescription(content);
+
+  return {
+    uuid,
+    title: String(data.title ?? ""),
+    description,
+    tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+    status: data.status === "published" ? "published" : "draft",
+    publishedAt,
+    updatedAt: data.updatedAt ? String(data.updatedAt) : publishedAt,
+    image: typeof data.image === "string" ? data.image : "",
+    readingTime: calculateReadingTime(content),
+    content,
+  } satisfies PostDetail;
+}
+
 export function listPostSummaries(): PostSummary[] {
   const files = fs
     .readdirSync(POSTS_DIR)
@@ -32,18 +75,12 @@ export function listPostSummaries(): PostSummary[] {
 
   return files
     .map((file) => {
-      const raw = fs.readFileSync(path.join(POSTS_DIR, file), "utf-8");
-      const { data, content } = parsePost(raw);
-
-      return {
-        uuid: String(data.uuid ?? ""),
-        title: String(data.title ?? ""),
-        tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
-        status: data.status === "published" ? "published" : "draft",
-        publishedAt: data.publishedAt ? String(data.publishedAt) : "",
-        readingTime: calculateReadingTime(content),
-      } satisfies PostSummary;
+      const post = buildPostDetail(file);
+      if (!post) return null;
+      const { content: _content, image: _image, ...summary } = post;
+      return summary satisfies PostSummary;
     })
+    .filter((post): post is PostSummary => post !== null)
     .sort(
       (a, b) =>
         new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
@@ -56,22 +93,11 @@ export function getPostByUuid(uuid: string): PostDetail | null {
     .filter((f) => f.endsWith(".md") || f.endsWith(".mdx"));
 
   for (const file of files) {
-    const raw = fs.readFileSync(path.join(POSTS_DIR, file), "utf-8");
-    const { data, content } = parsePost(raw);
-
-    if (String(data.uuid ?? "") === uuid && data.status === "published") {
-      return {
-        uuid: String(data.uuid ?? ""),
-        title: String(data.title ?? ""),
-        tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
-        status: data.status === "published" ? "published" : "draft",
-        publishedAt: data.publishedAt ? String(data.publishedAt) : "",
-        readingTime: calculateReadingTime(content),
-        content,
-      } satisfies PostDetail;
+    const post = buildPostDetail(file);
+    if (post?.uuid === uuid && post.status === "published") {
+      return post;
     }
   }
 
   return null;
 }
-

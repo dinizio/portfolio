@@ -29,9 +29,20 @@ write iam rust post
 write gitflow post
 
 write why migrate arch to nixos post
-## SEO configuration
+## SEO implementation and configuration
 
-Set `SITE_URL` to the public site's HTTP(S) origin (for example, `https://example.com`) at build time and at runtime. Do not include credentials, a path, query, or fragment. It is public metadata, not a secret. If absent or invalid, the sitemap is empty and robots.txt omits its sitemap URL; no production domain is guessed. Only posts explicitly marked `status: published` are public; drafts must not contain secrets, since repository content is not a secure storage mechanism.
+Set `SITE_URL` to the public site's HTTP(S) origin (for example, `https://example.com`) at build time and at runtime. Do not include credentials, a path, query, or fragment. It is public metadata, not a secret. If absent or invalid, absolute metadata (canonical, Open Graph, Twitter, JSON-LD URLs, RSS) is omitted, the sitemap is empty, and robots.txt omits its sitemap URL; no production domain is guessed. Only posts explicitly marked `status: published` are public; drafts must not contain secrets, since repository content is not a secure storage mechanism.
+
+Technical SEO implemented in the app:
+
+- `src/lib/seo.ts` centralizes titles, descriptions, canonical URLs, Open Graph/Twitter metadata, `Person`/`WebSite`/`BlogPosting`/`BreadcrumbList` JSON-LD, and the `/og` image URL builder.
+- `src/app/og/route.tsx` renders 1200×630 Open Graph images from query parameters when a content item does not define its own `image` frontmatter.
+- `src/app/not-found.tsx` provides a helpful 404 page; Next.js marks missing and draft posts `noindex` with HTTP 404.
+- `src/app/sitemap.ts`, `src/app/robots.ts`, and `src/app/feed.xml/route.ts` expose only published canonical URLs and use `updatedAt || publishedAt` for `lastmod`/feed dates.
+- Post and gallery frontmatter supports `description`, `updatedAt`, and `image`; when `description` is omitted, the first ~160 plain-text characters are derived.
+- `src/components/StructuredData.tsx` safely escapes JSON-LD before injecting it into the page.
+- Primary content and Markdown are server-rendered; Mermaid rendering is isolated in a tiny client component loaded only on pages that contain diagrams.
+- Markdown images render as lazy-loaded `<img>` elements with escaped attributes; post authors and dates are visible and machine-readable (`<time datetime>`).
 
 ## CI and deployment
 

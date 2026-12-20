@@ -1,9 +1,8 @@
 import React from "react";
-import { listGallery } from "@/features/gallery/loaders";
+import type { GalleryItem } from "@/features/gallery/gallery-item";
 import { PostContent } from "@/components/PostContent";
 
-export function Gallery() {
-  const galleryItems = listGallery();
+export function Gallery({ galleryItems }: { galleryItems: GalleryItem[] }) {
 
   return (
     <main className="flex-1 flex flex-col justify-start p-6">
@@ -18,11 +17,12 @@ export function Gallery() {
                 <h2 className="text-xl font-medium text-foreground">
                   {item.title}
                 </h2>
-                <time className="text-sm text-muted-foreground">
+                <time dateTime={new Date(item.date).toISOString()} className="text-sm text-muted-foreground">
                   {new Date(item.date).toLocaleDateString("en-US", {
                     year: "numeric",
                     month: "long",
                     day: "numeric",
+                    timeZone: "UTC",
                   })}
                 </time>
               </div>

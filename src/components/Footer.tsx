@@ -1,11 +1,12 @@
 import React from "react";
 import { GitHub } from "@/components/icons/GitHub";
+import { AUTHOR } from "@/lib/seo";
 
 export function Footer() {
   return (
     <footer className="w-full flex items-center justify-between p-6 mt-auto">
       <span className="text-sm text-muted-foreground">
-        Mateo Aleman (<span className="text-foreground">@zGIKS</span>)
+        {AUTHOR.name} (<span className="text-foreground">{AUTHOR.handle}</span>)
       </span>
       <a
         href="https://github.com/zGIKS/portfolio"
