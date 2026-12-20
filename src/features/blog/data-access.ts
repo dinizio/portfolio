@@ -6,7 +6,7 @@ import yaml from "js-yaml";
 import type { PostSummary } from "@/features/blog/post-summary";
 import type { PostDetail } from "@/features/blog/post-detail";
 
-const POSTS_DIR = path.join(process.cwd(), "database", "post");
+const POSTS_DIR = path.join(process.cwd(), "src", "features", "blog", "content");
 
 function parsePost(raw: string): { data: Record<string, unknown>; content: string } {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n)?([\s\S]*)$/);

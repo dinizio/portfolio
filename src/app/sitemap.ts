@@ -24,7 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     { url: new URL("/about", base).toString(), changeFrequency: "monthly", priority: 0.7 },
-    { url: new URL("/gallery", base).toString(), changeFrequency: "monthly", priority: 0.6 },
   ];
 
   const postPages: MetadataRoute.Sitemap = posts.map((post) => ({
