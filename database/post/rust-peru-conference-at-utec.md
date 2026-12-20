@@ -6,7 +6,7 @@ tags:
   - conference
   - FOSS
 status: published
-publishedAt: "2026-06-19"
+publishedAt: "2026-05-02"
 ---
 I participated as a speaker in a Rust talk hosted at the **Universidad de Ingeniería y Tecnología (UTEC)** in Lima, Peru. UTEC is a prominent private university located in the Barranco district, renowned for its strong focus on engineering, technology, innovation, and research, integrating artificial intelligence and modern sciences into its academic programs.
 
