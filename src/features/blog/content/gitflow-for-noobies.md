@@ -11,7 +11,7 @@ publishedAt: 2026-06-19 21:04:35
 
 ---
 
-During university projects, I have noticed something that happens more often than it should: many students still share code through compressed `.zip` files instead of using version control. I do not think this always comes from laziness or bad practice; many times, it simply happens because no one has clearly explained how tools like Git can make collaboration easier.
+During university projects, I have noticed something that happens more often than it should: many teams still manage code without version control, making it harder to keep separate development environments in sync. I do not think this always comes from laziness or bad practice; many times, it simply happens because no one has clearly explained how tools like Git can make collaboration and environment management much easier.
 
 Before diving in, it is important to clarify a common confusion: **Git** is the local version control system, **GitFlow** is a workflow for organizing branches, and **GitHub** is a platform for hosting repositories. GitHub is not the only option; alternatives such as **GitLab** and **Codeberg** also allow developers to host and collaborate on projects.
 
