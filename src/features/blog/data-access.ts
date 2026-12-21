@@ -58,7 +58,6 @@ function buildPostDetail(file: string): PostDetail | null {
     uuid,
     title: String(data.title ?? ""),
     description,
-    tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     status: data.status === "published" ? "published" : "draft",
     publishedAt,
     updatedAt: data.updatedAt ? String(data.updatedAt) : publishedAt,
