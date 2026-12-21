@@ -1,6 +1,8 @@
 ---
 uuid: 5c681467-ee2a-4e3a-91e3-3bfe10155201
 title: Building an IAM Service in Rust
+description: A practical walkthrough of an identity and access management service built in Rust with Axum, PostgreSQL, Redis, Domain-Driven Design, and the C4 model.
+image: https://i.imgur.com/Px5LQ7d.png
 tags:
   - rust
   - C4 Model

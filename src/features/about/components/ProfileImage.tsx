@@ -10,7 +10,7 @@ export function ProfileImage({ className = "" }: ProfileImageProps) {
     <div className={`relative overflow-hidden select-none pointer-events-none ${className}`}>
       <Image
         src="https://res.cloudinary.com/dhwxayqeg/image/upload/v1781919655/cc2e1646-c91e-4528-b102-8e994e849792.png"
-        alt="Mateo Aleman"
+        alt="Portrait of Mateo Aleman"
         fill
         priority
         sizes="(max-width: 1024px) 320px, 280px"

@@ -3,16 +3,25 @@ import { Suspense } from "react";
 import { Workspace } from "@/components/Workspace";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { StructuredData } from "@/components/StructuredData";
 import { PostList } from "@/features/blog/components/PostList";
 import { Spinner } from "@/components/ui/spinner";
+import { buildPageMetadata, buildPersonJsonLd, buildWebsiteJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Blog", description: "Articles by Mateo Aleman on software engineering and technology." };
+export const metadata: Metadata = buildPageMetadata({
+  title: "Mateo Aleman — Software Engineering Blog",
+  description: "Articles by Mateo Aleman on Rust, systems programming, software architecture, and developer workflows.",
+  path: "/",
+  absoluteTitle: true,
+  keywords: ["Mateo Aleman", "software engineering", "Rust", "systems programming", "software architecture"],
+});
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
 export default async function HomePage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <Workspace>
+      <StructuredData data={[buildWebsiteJsonLd(), buildPersonJsonLd()]} />
       <Header />
       <main className="flex-1 flex flex-col justify-start">
         <h1 className="sr-only">Mateo Aleman’s Blog</h1>
