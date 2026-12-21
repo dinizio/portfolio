@@ -47,7 +47,6 @@ interface PageMetadataInput {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
-  tags?: string[];
   keywords?: string[];
   leadingImage?: string;
 }
@@ -60,7 +59,6 @@ export function buildPageMetadata({
   type = "website",
   publishedTime,
   modifiedTime,
-  tags,
   keywords,
   leadingImage,
 }: PageMetadataInput): Metadata {
@@ -92,7 +90,6 @@ export function buildPageMetadata({
     if (publishedTime) article.publishedTime = publishedTime;
     if (modifiedTime) article.modifiedTime = modifiedTime;
     if (aboutUrl) article.authors = [aboutUrl];
-    if (tags && tags.length > 0) article.tags = tags;
   }
 
   return {

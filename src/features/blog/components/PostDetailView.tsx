@@ -46,12 +46,6 @@ export function PostDetailView({ post }: PostDetailViewProps) {
               {formattedDate && <time dateTime={new Date(post.publishedAt).toISOString()}>{formattedDate}</time>}
               <span>•</span>
               <span>{post.readingTime}</span>
-              {post.tags && post.tags.length > 0 && (
-                <>
-                  <span>•</span>
-                  <span className="italic">{post.tags.join(", ")}</span>
-                </>
-              )}
             </div>
           </header>
 
