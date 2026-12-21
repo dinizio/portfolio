@@ -33,8 +33,6 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     type: "article",
     publishedTime,
     modifiedTime,
-    tags: post.tags,
-    keywords: post.tags,
     leadingImage: post.image || undefined,
   });
 }
@@ -69,7 +67,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       ...(absoluteUrl("/about") ? { url: absoluteUrl("/about") } : {}),
     },
     publisher: buildPublisherJsonLd(),
-    ...(post.tags.length > 0 ? { keywords: post.tags } : {}),
     inLanguage: "en",
   };
 
