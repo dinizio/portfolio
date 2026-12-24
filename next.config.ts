@@ -14,6 +14,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/gallery",
+        destination: "/blog/a8d5e821-6b2c-4f7f-bb8e-04664cdcf12b",
+        statusCode: 301,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
