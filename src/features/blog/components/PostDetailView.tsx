@@ -4,6 +4,7 @@ import { Workspace } from "@/components/Workspace";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PostContent } from "@/components/PostContent";
+import { getPostMediaDimensions } from "@/features/blog/post-media-dimensions";
 import type { PostDetail } from "@/features/blog/post-detail";
 
 interface PostDetailViewProps {
@@ -49,7 +50,11 @@ export function PostDetailView({ post }: PostDetailViewProps) {
             </div>
           </header>
 
-          <PostContent content={post.content} />
+          <PostContent
+            content={post.content}
+            mediaBaseUrl={`/blog/${encodeURIComponent(post.uuid)}/media`}
+            mediaDimensions={getPostMediaDimensions(post.uuid, post.content)}
+          />
         </article>
       </main>
       <Footer />

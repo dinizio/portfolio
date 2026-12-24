@@ -8,6 +8,7 @@ export const HOME_DESCRIPTION =
 
 export const AUTHOR = {
   name: "Mateo Aleman",
+  username: "giks",
   handle: "@zGIKS",
   github: "https://github.com/zGIKS",
 };
@@ -115,15 +116,14 @@ export function buildPageMetadata({
 }
 
 function personNode(base: URL | undefined = getSiteUrl()) {
-  const origin = base?.origin;
   const profileUrl = absoluteUrl("/about", base);
   return {
     "@type": "Person",
     ...(profileUrl ? { "@id": `${profileUrl}#person` } : {}),
     name: AUTHOR.name,
-    alternateName: AUTHOR.handle,
+    alternateName: [AUTHOR.username, AUTHOR.handle],
     ...(profileUrl ? { url: profileUrl } : {}),
-    ...(origin ? { sameAs: [AUTHOR.github] } : {}),
+    sameAs: [AUTHOR.github],
     jobTitle: "Software Engineering Student",
     description:
       "Software Engineering student at UPC interested in low-level programming, operating systems, and software architecture.",
@@ -140,6 +140,10 @@ function personNode(base: URL | undefined = getSiteUrl()) {
 
 export function buildPersonJsonLd(base: URL | undefined = getSiteUrl()) {
   return { "@context": "https://schema.org", ...personNode(base) };
+}
+
+export function buildAuthorJsonLd(base: URL | undefined = getSiteUrl()) {
+  return personNode(base);
 }
 
 export function buildPublisherJsonLd(base: URL | undefined = getSiteUrl()) {
