@@ -1,4 +1,5 @@
 import React from "react";
+import { AUTHOR } from "@/lib/seo";
 import { ProfileImage } from "./ProfileImage";
 
 const BIOGRAPHY_PARAGRAPHS = [
@@ -11,9 +12,21 @@ export function About() {
   return (
     <main className="flex-1 px-6 py-8">
       <article className="mx-auto flex w-full max-w-4xl flex-col gap-8 py-4">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-          About Me
-        </h1>
+        <div className="flex flex-col gap-2">
+          <h1 className="sr-only">About Mateo Aleman</h1>
+          <p className="text-sm text-muted-foreground">
+            Also known online as <span className="text-foreground">{AUTHOR.username}</span> and{" "}
+            <a
+              href={AUTHOR.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground underline underline-offset-4 hover:text-muted-foreground"
+            >
+              {AUTHOR.handle}
+            </a>
+            .
+          </p>
+        </div>
 
         <section className="text-lg font-light leading-relaxed text-foreground hyphens-auto text-justify">
           <div className="mb-8 lg:float-right lg:ml-8 lg:mb-4 lg:w-[280px] lg:shrink-0">

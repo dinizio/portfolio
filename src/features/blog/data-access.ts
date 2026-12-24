@@ -19,6 +19,27 @@ function parsePost(raw: string): { data: Record<string, unknown>; content: strin
   };
 }
 
+function listPostSourceFiles(): string[] {
+  const entries = fs.readdirSync(POSTS_DIR, { withFileTypes: true });
+  const files: string[] = [];
+
+  for (const entry of entries) {
+    if (entry.isFile() && (entry.name.endsWith(".md") || entry.name.endsWith(".mdx"))) {
+      files.push(entry.name);
+      continue;
+    }
+    if (!entry.isDirectory()) continue;
+    for (const name of ["index.md", "index.mdx"] as const) {
+      const candidate = path.join(entry.name, name);
+      if (fs.existsSync(path.join(POSTS_DIR, candidate))) {
+        files.push(candidate);
+      }
+    }
+  }
+
+  return files;
+}
+
 function calculateReadingTime(content: string): string {
   const words = content.trim().split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(1, Math.ceil(words / 200));
@@ -42,8 +63,8 @@ function deriveDescription(content: string): string {
   return `${plainText.slice(0, 157).trimEnd()}...`;
 }
 
-function buildPostDetail(file: string): PostDetail | null {
-  const raw = fs.readFileSync(path.join(POSTS_DIR, file), "utf-8");
+function buildPostDetail(relativePath: string): PostDetail | null {
+  const raw = fs.readFileSync(path.join(POSTS_DIR, relativePath), "utf-8");
   const { data, content } = parsePost(raw);
   const uuid = String(data.uuid ?? "");
   if (!uuid) return null;
@@ -67,12 +88,19 @@ function buildPostDetail(file: string): PostDetail | null {
   } satisfies PostDetail;
 }
 
-export function listPostSummaries(): PostSummary[] {
-  const files = fs
-    .readdirSync(POSTS_DIR)
-    .filter((f) => f.endsWith(".md") || f.endsWith(".mdx"));
+export function getPostContentDirByUuid(uuid: string): string | null {
+  for (const relativePath of listPostSourceFiles()) {
+    const post = buildPostDetail(relativePath);
+    if (post?.uuid !== uuid) continue;
+    const dir = path.dirname(relativePath);
+    if (dir === ".") return POSTS_DIR;
+    return path.join(POSTS_DIR, dir);
+  }
+  return null;
+}
 
-  return files
+export function listPostSummaries(): PostSummary[] {
+  return listPostSourceFiles()
     .map((file) => {
       const post = buildPostDetail(file);
       if (!post) return null;
@@ -82,16 +110,12 @@ export function listPostSummaries(): PostSummary[] {
     .filter((post): post is PostSummary => post !== null)
     .sort(
       (a, b) =>
-        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
     );
 }
 
 export function getPostByUuid(uuid: string): PostDetail | null {
-  const files = fs
-    .readdirSync(POSTS_DIR)
-    .filter((f) => f.endsWith(".md") || f.endsWith(".mdx"));
-
-  for (const file of files) {
+  for (const file of listPostSourceFiles()) {
     const post = buildPostDetail(file);
     if (post?.uuid === uuid && post.status === "published") {
       return post;

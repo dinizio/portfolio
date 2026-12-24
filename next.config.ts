@@ -5,14 +5,14 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
-  images: {
-    remotePatterns: [
+  async redirects() {
+    return [
       {
-        protocol: "https",
-        hostname: "res.cloudinary.com",
-        pathname: "/**",
+        source: "/gallery",
+        destination: "/blog/a8d5e821-6b2c-4f7f-bb8e-04664cdcf12b",
+        statusCode: 301,
       },
-    ],
+    ];
   },
 };
 

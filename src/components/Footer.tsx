@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="w-full flex items-center justify-between p-6 mt-auto">
       <span className="text-sm text-muted-foreground">
-        {AUTHOR.name} (<span className="text-foreground">{AUTHOR.handle}</span>)
+        {AUTHOR.name} (<span className="text-foreground">{AUTHOR.username} / {AUTHOR.handle}</span>)
       </span>
       <a
         href="https://github.com/zGIKS/portfolio"
