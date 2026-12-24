@@ -180,6 +180,6 @@ Future iterations will focus on better testing, benchmarking, MFA, and more idio
 
 - Brown, S. (2018). *Software architecture for developers: Volume 2: Visualise, document and explore*. Leanpub. https://c4model.com/
 - Evans, E. (2003). *Domain-driven design: Tackling complexity in the heart of software*. Addison-Wesley Professional.
-- zGIKS. (2026). *Frontend demo screenshot* [Screenshot]. Imgur. https://imgur.com/Px5LQ7d
-- zGIKS. (2026). *iam-demo*. GitHub. https://github.com/zGIKS/iam-demo
+- Aleman, M. (2026). *Frontend demo screenshot* [Screenshot]. Imgur. https://imgur.com/Px5LQ7d
+- Aleman, M. (2026). *iam-demo*. GitHub. https://github.com/zGIKS/iam-demo
 - TechEmpower. (2023). *Web framework benchmarks (Round 23)*. https://www.techempower.com/benchmarks/#section=data-r23

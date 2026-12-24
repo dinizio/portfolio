@@ -5,12 +5,19 @@ import { getPost } from "@/features/blog/loaders";
 import { PostDetailView } from "@/features/blog/components/PostDetailView";
 import { StructuredData } from "@/components/StructuredData";
 import {
-  AUTHOR,
   absoluteUrl,
+  buildAuthorJsonLd,
   buildPageMetadata,
   buildPublisherJsonLd,
   toIsoDate,
 } from "@/lib/seo";
+import { postMediaUrl } from "@/features/blog/post-media";
+
+function resolvePostImage(uuid: string, image: string): string | undefined {
+  if (!image) return undefined;
+  if (/^https?:\/\//i.test(image)) return image;
+  return absoluteUrl(postMediaUrl(uuid, image));
+}
 
 type Params = Promise<{ id: string }>;
 
@@ -33,7 +40,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     type: "article",
     publishedTime,
     modifiedTime,
-    leadingImage: post.image || undefined,
+    leadingImage: resolvePostImage(post.uuid, post.image),
   });
 }
 
@@ -48,7 +55,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const pageUrl = absoluteUrl(`/blog/${encodeURIComponent(post.uuid)}`);
-  const imageUrl = post.image || absoluteUrl(`/og?title=${encodeURIComponent(post.title)}`);
+  const imageUrl =
+    resolvePostImage(post.uuid, post.image) ||
+    absoluteUrl(`/og?title=${encodeURIComponent(post.title)}`);
   const publishedTime = toIsoDate(post.publishedAt);
   const modifiedTime = toIsoDate(post.updatedAt || post.publishedAt);
 
@@ -61,11 +70,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     ...(publishedTime ? { datePublished: publishedTime } : {}),
     ...(modifiedTime ? { dateModified: modifiedTime } : {}),
     ...(pageUrl ? { mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl } } : {}),
-    author: {
-      "@type": "Person",
-      name: AUTHOR.name,
-      ...(absoluteUrl("/about") ? { url: absoluteUrl("/about") } : {}),
-    },
+    author: buildAuthorJsonLd(),
     publisher: buildPublisherJsonLd(),
     inLanguage: "en",
   };
