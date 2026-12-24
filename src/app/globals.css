@@ -206,6 +206,10 @@
   .prose .post-gallery-row {
     display: flex;
     gap: 0.5rem;
+    width: 100%;
+    /* Cap row height (~24rem) so portrait pairs never grow taller than the viewport. */
+    max-width: calc(var(--row-ratio) * 24rem);
+    margin-inline: auto;
   }
   .prose .post-gallery-item {
     flex: var(--ratio) 1 0%;
@@ -224,6 +228,7 @@
   }
   @media (max-width: 30rem) {
     .prose .post-gallery-row--stack {
+      max-width: 100%;
       flex-direction: column;
     }
   }

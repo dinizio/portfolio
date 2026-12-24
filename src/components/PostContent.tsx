@@ -153,7 +153,8 @@ function renderGallery(token: GalleryToken): string {
           return `<figure class="post-gallery-item" style="--ratio:${ratio}"><img class="post-gallery-image" src="${escapeAttribute(image.href)}" alt="${escapeAttribute(image.alt)}"${title} width="${image.width}" height="${image.height}" loading="lazy" decoding="async"></figure>`;
         })
         .join("");
-      return `<div class="post-gallery-row${stack}">${items}</div>`;
+      const rowRatio = row.reduce((total, image) => total + image.ratio, 0).toFixed(4);
+      return `<div class="post-gallery-row${stack}" style="--row-ratio:${rowRatio}">${items}</div>`;
     })
     .join("");
   return `<div class="post-gallery">${rows}</div>`;
