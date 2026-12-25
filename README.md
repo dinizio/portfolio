@@ -48,9 +48,7 @@ Technical SEO implemented in the app:
 
 ## CI and deployment
 
-See [monitoring](monitoring/README.md) for uptime probes, notifications and server error logs.
-
-GitHub Actions uses Bun 1.3.13 and runs `bun install --frozen-lockfile`, `bun test` and the production build (including Next.js TypeScript checks) on pushes and pull requests. Deployment is handled by Nixfleet: its `Azusa projects` workflow refreshes the `portfolio` flake pin and Lauren deploys the resulting commit.
+GitHub Actions uses Bun 1.3.13 and runs `bun install --frozen-lockfile` and the production build (including Next.js TypeScript checks) on pushes and pull requests. Deployment is handled by Nixfleet: its `Azusa projects` workflow refreshes the `portfolio` flake pin and Lauren deploys the resulting commit.
 
 Missing and draft posts return HTTP 404 and render Next.js’s not-found page with `noindex`. Blog routes have no route-level loading boundary so the status can be determined before streaming; their content-level loading fallback remains.
 
