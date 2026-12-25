@@ -33,6 +33,8 @@ write why migrate arch to nixos post
 
 Set `SITE_URL` to the public site's HTTP(S) origin (for example, `https://example.com`) at build time and at runtime. Do not include credentials, a path, query, or fragment. It is public metadata, not a secret. If absent or invalid, absolute metadata (canonical, Open Graph, Twitter, JSON-LD URLs, RSS) is omitted, the sitemap is empty, and robots.txt omits its sitemap URL; no production domain is guessed. Only posts explicitly marked `status: published` are public; drafts must not contain secrets, since repository content is not a secure storage mechanism.
 
+In production, use `SITE_URL=https://dinizio.net`. The proxy must forward the original `Host` header so Next.js can redirect `giks.net`, `www.giks.net` and `www.dinizio.net` with HTTP 301. Keep DNS and TLS active for all three aliases.
+
 Technical SEO implemented in the app:
 
 - `src/lib/seo.ts` centralizes titles, descriptions, canonical URLs, Open Graph/Twitter metadata, `Person`/`WebSite`/`BlogPosting`/`BreadcrumbList` JSON-LD, and the `/og` image URL builder.
@@ -42,11 +44,13 @@ Technical SEO implemented in the app:
 - Post frontmatter supports `description`, `updatedAt`, and `image`; when `description` is omitted, the first ~160 plain-text characters are derived.
 - `src/components/StructuredData.tsx` safely escapes JSON-LD before injecting it into the page.
 - Primary content and Markdown are server-rendered; Mermaid rendering is isolated in a tiny client component loaded only on pages that contain diagrams.
-- Markdown images render as lazy-loaded `<img>` elements with escaped attributes; post authors and dates are visible and machine-readable (`<time datetime>`).
+- Local Markdown images with known dimensions use `getImageProps` from `next/image` for responsive, lazy-loaded images and galleries; post authors and dates are visible and machine-readable (`<time datetime>`).
 
 ## CI and deployment
 
-GitHub Actions uses Bun 1.3.13 and runs `bun install --frozen-lockfile` and the production build (including Next.js TypeScript checks) on pushes and pull requests. Deployment is handled by Nixfleet: its `Azusa projects` workflow refreshes the `portfolio` flake pin and Lauren deploys the resulting commit.
+See [monitoring](monitoring/README.md) for uptime probes, notifications and server error logs.
+
+GitHub Actions uses Bun 1.3.13 and runs `bun install --frozen-lockfile`, `bun test` and the production build (including Next.js TypeScript checks) on pushes and pull requests. Deployment is handled by Nixfleet: its `Azusa projects` workflow refreshes the `portfolio` flake pin and Lauren deploys the resulting commit.
 
 Missing and draft posts return HTTP 404 and render Next.js’s not-found page with `noindex`. Blog routes have no route-level loading boundary so the status can be determined before streaming; their content-level loading fallback remains.
 

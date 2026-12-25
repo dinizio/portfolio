@@ -1,4 +1,5 @@
 import React from "react";
+import { getImageProps } from "next/image";
 import { Marked, type Tokens } from "marked";
 import { gfmHeadingId } from "marked-gfm-heading-id";
 import { PostProseHtml } from "@/components/PostProseHtml";
@@ -33,13 +34,14 @@ function escapeAttribute(value: string): string {
 type MediaDimensions = { width: number; height: number };
 type MediaDimensionMap = Record<string, MediaDimensions>;
 
-interface GalleryImage {
+interface PostImage {
   href: string;
   alt: string;
   title: string | null;
+}
+
+interface GalleryImage extends PostImage, MediaDimensions {
   ratio: number;
-  width: number;
-  height: number;
 }
 
 interface GalleryToken {
@@ -51,10 +53,21 @@ interface GalleryToken {
 const ROW_TARGET_RATIO_SUM = 2.4;
 const ROW_MAX_ITEMS = 3;
 
-function imageAttributes(image: Tokens.Image, dimensions?: MediaDimensions): string {
-  const title = image.title ? ` title="${escapeAttribute(image.title)}"` : "";
-  const size = dimensions ? ` width="${dimensions.width}" height="${dimensions.height}"` : "";
-  return `src="${escapeAttribute(image.href)}" alt="${escapeAttribute(image.text)}"${title}${size} loading="lazy" decoding="async"`;
+// Marked emits HTML strings, so use Next's image loader without a React mount per image.
+function imageAttributes(
+  { href, alt, title, width, height }: PostImage & Partial<MediaDimensions>,
+  sizes = "(max-width: 45rem) calc(100vw - 3rem), 42rem",
+): string {
+  const label = `alt="${escapeAttribute(alt)}"${title ? ` title="${escapeAttribute(title)}"` : ""}`;
+  const loading = 'loading="lazy" decoding="async"';
+  if (!width || !height || !/^\/(?!\/)/.test(href)) {
+    return `src="${escapeAttribute(href)}" ${label} ${loading}`;
+  }
+  const { props } = getImageProps({ src: href, alt, width, height, sizes });
+  const responsive = props.srcSet && props.sizes
+    ? `sizes="${escapeAttribute(props.sizes)}" srcset="${escapeAttribute(props.srcSet)}" `
+    : "";
+  return `${label} width="${width}" height="${height}" ${loading} ${responsive}src="${escapeAttribute(props.src)}"`;
 }
 
 function dimensionsFor(href: string, dimensions: MediaDimensionMap): MediaDimensions | undefined {
@@ -146,15 +159,19 @@ function renderGallery(token: GalleryToken): string {
   const rows = packRows(token.images)
     .map((row) => {
       const stack = row.length > 1 && row.every((image) => image.ratio > 1.2) ? " post-gallery-row--stack" : "";
+      const rowRatio = row.reduce((total, image) => total + image.ratio, 0);
       const items = row
         .map((image) => {
-          const title = image.title ? ` title="${escapeAttribute(image.title)}"` : "";
+          // Mirror the 45rem content width, 24rem row height cap and mobile stacking.
+          const share = image.ratio / rowRatio;
+          const maxWidth = Math.min(45 * share, 24 * image.ratio);
+          const mobile = stack ? "(max-width: 30rem) calc(100vw - 3rem), " : "";
+          const sizes = `${mobile}(max-width: 48rem) ${Math.ceil(share * 100)}vw, ${maxWidth.toFixed(2)}rem`;
           const ratio = image.ratio.toFixed(4);
-          return `<figure class="post-gallery-item" style="--ratio:${ratio}"><img class="post-gallery-image" src="${escapeAttribute(image.href)}" alt="${escapeAttribute(image.alt)}"${title} width="${image.width}" height="${image.height}" loading="lazy" decoding="async"></figure>`;
+          return `<figure class="post-gallery-item" style="--ratio:${ratio}"><img class="post-gallery-image" ${imageAttributes(image, sizes)}></figure>`;
         })
         .join("");
-      const rowRatio = row.reduce((total, image) => total + image.ratio, 0).toFixed(4);
-      return `<div class="post-gallery-row${stack}" style="--row-ratio:${rowRatio}">${items}</div>`;
+      return `<div class="post-gallery-row${stack}" style="--row-ratio:${rowRatio.toFixed(4)}">${items}</div>`;
     })
     .join("");
   return `<div class="post-gallery">${rows}</div>`;
@@ -185,9 +202,15 @@ function createMarked(dimensions: MediaDimensionMap): Marked {
         }
         return `<pre><code class="language-${escapeAttribute(lang || "text")}">${escapeHtml(text)}</code></pre>`;
       },
+      paragraph(token: Tokens.Paragraph) {
+        if (!paragraphImages(token)) return false;
+        return `<figure class="post-figure">${this.parser.parseInline(token.tokens)}</figure>`;
+      },
       image(token: Tokens.Image) {
         if (!token.href || !/^(https?:\/\/|\/)/i.test(token.href)) return escapeAttribute(token.text);
-        return `<figure class="post-figure"><img class="post-image" ${imageAttributes(token, dimensionsFor(token.href, dimensions))}></figure>`;
+        const { href, text: alt, title } = token;
+        const image = { href, alt, title, ...dimensionsFor(href, dimensions) };
+        return `<img class="post-image" ${imageAttributes(image)}>`;
       },
     },
   });
