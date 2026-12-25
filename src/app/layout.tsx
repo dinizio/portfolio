@@ -21,6 +21,7 @@ const defaultImage = buildOgImageUrl(HOME_TITLE, HOME_DESCRIPTION, siteUrl);
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   title: { default: HOME_TITLE, template: "%s | Mateo Aleman" },
   description: HOME_DESCRIPTION,
   applicationName: SITE_NAME,

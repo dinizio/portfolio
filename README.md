@@ -33,6 +33,10 @@ write why migrate arch to nixos post
 
 Set `SITE_URL` to the public site's HTTP(S) origin (for example, `https://example.com`) at build time and at runtime. Do not include credentials, a path, query, or fragment. It is public metadata, not a secret. If absent or invalid, absolute metadata (canonical, Open Graph, Twitter, JSON-LD URLs, RSS) is omitted, the sitemap is empty, and robots.txt omits its sitemap URL; no production domain is guessed. Only posts explicitly marked `status: published` are public; drafts must not contain secrets, since repository content is not a secure storage mechanism.
 
+In production, use `SITE_URL=https://dinizio.net`. The proxy must forward the original `Host` header so Next.js can redirect `giks.net`, `www.giks.net` and `www.dinizio.net` with HTTP 301. Keep DNS and TLS active for all three aliases.
+
+In [Google Search Console](https://search.google.com/search-console), add the domain property `dinizio.net` and verify the Google-provided DNS TXT record. Alternatively, add the URL-prefix property `https://dinizio.net/`, set `GOOGLE_SITE_VERIFICATION` to the HTML tag's `content` value at build and runtime, deploy, and click Verify. Keep the verification record or tag in place. Submit `https://dinizio.net/sitemap.xml` after verification.
+
 Technical SEO implemented in the app:
 
 - `src/lib/seo.ts` centralizes titles, descriptions, canonical URLs, Open Graph/Twitter metadata, `Person`/`WebSite`/`BlogPosting`/`BreadcrumbList` JSON-LD, and the `/og` image URL builder.
