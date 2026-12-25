@@ -6,7 +6,16 @@ export function Footer() {
   return (
     <footer className="w-full flex items-center justify-between p-6 mt-auto">
       <span className="text-sm text-muted-foreground">
-        {AUTHOR.name} (<span className="text-foreground">{AUTHOR.username} / {AUTHOR.handle}</span>)
+        {AUTHOR.name} (
+        <a
+          href="https://x.com/mateoaleman"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-foreground hover:text-muted-foreground transition-colors duration-200"
+        >
+          https://x.com/mateoaleman
+        </a>
+        )
       </span>
       <a
         href="https://github.com/zGIKS/portfolio"
