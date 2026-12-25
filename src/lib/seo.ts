@@ -8,9 +8,9 @@ export const HOME_DESCRIPTION =
 
 export const AUTHOR = {
   name: "Mateo Aleman",
-  username: "giks",
-  handle: "@zGIKS",
-  github: "https://github.com/zGIKS",
+  username: "dinizio",
+  handle: "@dinizio",
+  github: "https://github.com/dinizio",
 };
 
 export function absoluteUrl(path: string, base: URL | undefined = getSiteUrl()): string | undefined {
@@ -121,7 +121,10 @@ function personNode(base: URL | undefined = getSiteUrl()) {
     "@type": "Person",
     ...(profileUrl ? { "@id": `${profileUrl}#person` } : {}),
     name: AUTHOR.name,
-    alternateName: [AUTHOR.username, AUTHOR.handle],
+    alternateName:
+      AUTHOR.handle.replace(/^@/, "").toLowerCase() === AUTHOR.username.toLowerCase()
+        ? [AUTHOR.username]
+        : [AUTHOR.username, AUTHOR.handle],
     ...(profileUrl ? { url: profileUrl } : {}),
     sameAs: [AUTHOR.github],
     jobTitle: "Software Engineering Student",
