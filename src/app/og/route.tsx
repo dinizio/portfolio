@@ -18,17 +18,17 @@ export async function GET(request: Request) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "80px",
-          background: "#191B1C",
-          color: "#FAFAFA",
+          background: "#040D18",
+          color: "#F2F0E9",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, color: "#A1A1AA" }}>Mateo Aleman</div>
+        <div style={{ display: "flex", fontSize: 28, color: "#A0ADB8" }}>Mateo Aleman</div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ display: "flex", fontSize: 64, fontWeight: 700, lineHeight: 1.1 }}>{title}</div>
-          <div style={{ display: "flex", fontSize: 30, color: "#D4D4D8", lineHeight: 1.4 }}>{description}</div>
+          <div style={{ display: "flex", fontSize: 30, color: "#EAB26B", lineHeight: 1.4 }}>{description}</div>
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#A1A1AA" }}>Software Engineering Blog</div>
+        <div style={{ display: "flex", fontSize: 26, color: "#A0ADB8" }}>Software Engineering Blog</div>
       </div>
     ),
     { width: 1200, height: 630 },

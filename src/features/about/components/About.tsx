@@ -28,7 +28,7 @@ export function About() {
           </p>
         </div>
 
-        <section className="text-lg font-light leading-relaxed text-foreground hyphens-auto text-justify">
+        <section className="text-lg font-light leading-relaxed text-foreground hyphens-auto text-pretty">
           <div className="mb-8 lg:float-right lg:ml-8 lg:mb-4 lg:w-[280px] lg:shrink-0">
             <ProfileImage className="mx-auto w-full max-w-[320px] aspect-[1017/1342] lg:max-w-none" />
           </div>
