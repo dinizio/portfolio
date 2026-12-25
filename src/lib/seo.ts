@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const SITE_NAME = "Mateo Aleman";
-export const HOME_TITLE = "Mateo Aleman — Software Engineering Blog";
+export const HOME_TITLE = "Mateo Aleman — Software Engineering Portfolio";
 export const HOME_DESCRIPTION =
-  "Articles by Mateo Aleman on software engineering, Rust, systems programming, software architecture, and developer workflows.";
+  "Personal portfolio and blog of Mateo Aleman, a Software Engineering student at UPC interested in low-level programming, Rust, operating systems, and software architecture.";
 
 export const AUTHOR = {
   name: "Mateo Aleman",
@@ -159,8 +159,8 @@ export function buildWebsiteJsonLd(base: URL | undefined = getSiteUrl()) {
     "@context": "https://schema.org",
     "@type": "WebSite",
     ...(url ? { "@id": `${url}#website`, url } : {}),
-    name: SITE_NAME,
-    alternateName: `${SITE_NAME}'s Blog`,
+    name: `${SITE_NAME} — Software Engineering Portfolio`,
+    alternateName: `${SITE_NAME}'s Portfolio`,
     description: HOME_DESCRIPTION,
     inLanguage: "en",
     ...(url ? { publisher: personNode(base) } : {}),
