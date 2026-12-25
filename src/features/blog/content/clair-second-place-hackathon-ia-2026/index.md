@@ -27,6 +27,8 @@ To do that, Clair combines **IoT sensors**, **edge computing**, and **artificial
 
 ![OLED display showing Clair sensor readings](iot-sensor-oled-display.avif)
 
+![Clair prototype breadboard wired inside its enclosure](prototype-breadboard-circuit.avif)
+
 ## How the pieces fit together
 
 Clair is not a single device or a single dashboard. It brings together several parts of the system:
@@ -36,8 +38,6 @@ Clair is not a single device or a single dashboard. It brings together several p
 - **Web and mobile applications** to present the information and deliver timely notifications.
 
 Working across embedded systems, backend services, web, and mobile during a hackathon was a strong reminder that a useful product depends on how well the pieces communicate with each other. Each layer has a different job, but together they support the same goal: assessing environmental risk and issuing preventive alerts.
-
-![Clair prototype breadboard wired inside its enclosure](prototype-breadboard-circuit.avif)
 
 ![Pitch slide about El Niño and dengue risk](el-nino-pitch-slide.avif)
 

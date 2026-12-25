@@ -2,7 +2,7 @@
 uuid: 5c681467-ee2a-4e3a-91e3-3bfe10155201
 title: Building an IAM Service in Rust
 description: A practical walkthrough of an identity and access management service built in Rust with Axum, PostgreSQL, Redis, Domain-Driven Design, and the C4 model.
-image: https://i.imgur.com/Px5LQ7d.png
+image: iam-frontend-demo.png
 status: published
 publishedAt: 2025-11-17 14:23:41
 ---
@@ -94,19 +94,19 @@ flowchart TD
 
 The C4 context diagram gives a high-level view of the system. It shows how the IAM service interacts with users, the frontend client, Google OAuth, and SMTP services (Brown, 2018).
 
-![Context Diagram](https://raw.githubusercontent.com/zGIKS/auth-service/refs/heads/main/docs/assets/iam-context-dark.png)
+![Context Diagram](iam-context-dark.png)
 
 ### 4.3 Container diagram
 
 The container diagram shows the main runtime pieces of the system: the Axum API, PostgreSQL, and Redis (Brown, 2018).
 
-![Container Diagram](https://raw.githubusercontent.com/zGIKS/auth-service/refs/heads/main/docs/assets/iam-containers-dark.png)
+![Container Diagram](iam-containers-dark.png)
 
 ### 4.4 Component diagram
 
 The component diagram shows the internal structure of the Axum API container. It highlights the separation between REST interfaces, application services, domain logic, and infrastructure adapters (Brown, 2018).
 
-![Component Diagram](https://raw.githubusercontent.com/zGIKS/auth-service/refs/heads/main/docs/assets/iam-components-dark.png)
+![Component Diagram](iam-components-dark.png)
 
 ### 4.5 Data model
 
@@ -158,7 +158,7 @@ erDiagram
 
 I also built a small Next.js and React frontend demo to test the authentication flow from the client side. The page uses a simple auth layout with a background, a header, a Google sign-in button, a divider, and a registration form. That let me validate the user flow end to end before treating the frontend as a real product surface.
 
-![Frontend demo screenshot](https://i.imgur.com/Px5LQ7d.png)
+![Frontend demo screenshot](iam-frontend-demo.png)
 
 The backend covers account lockout protection, JWT session invalidation, verification codes sent by email, and a separate Federation context for Google OAuth. Together, those pieces make the service secure without turning the request path into a blocking workflow.
 
@@ -181,5 +181,5 @@ Future iterations will focus on better testing, benchmarking, MFA, and more idio
 - Brown, S. (2018). *Software architecture for developers: Volume 2: Visualise, document and explore*. Leanpub. https://c4model.com/
 - Evans, E. (2003). *Domain-driven design: Tackling complexity in the heart of software*. Addison-Wesley Professional.
 - Aleman, M. (2026). *Frontend demo screenshot* [Screenshot]. Imgur. https://imgur.com/Px5LQ7d
-- Aleman, M. (2026). *iam-demo*. GitHub. https://github.com/zGIKS/iam-demo
+- Aleman, M. (2026). *iam-demo*. GitHub. https://github.com/dinizio/iam-demo
 - TechEmpower. (2023). *Web framework benchmarks (Round 23)*. https://www.techempower.com/benchmarks/#section=data-r23
