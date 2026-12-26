@@ -50,6 +50,12 @@ interface GalleryToken {
   images: GalleryImage[];
 }
 
+interface PostAsideToken {
+  type: "postAside";
+  raw: string;
+  blockTokens: Tokens.Generic[];
+}
+
 const ROW_TARGET_RATIO_SUM = 2.4;
 const ROW_MAX_ITEMS = 3;
 
@@ -85,6 +91,49 @@ function paragraphImages(token: Tokens.Generic): Tokens.Image[] | null {
     else return null;
   }
   return images.length > 0 ? images : null;
+}
+
+function isAsideFigure(token: Tokens.Generic): boolean {
+  const images = paragraphImages(token);
+  return images !== null && images.length === 1 && images[0].title === "aside";
+}
+
+/** Portrait image + following paragraphs in one two-column block (text left, image right). */
+function wrapAsideBlocks(tokens: Tokens.Generic[]): void {
+  let index = 0;
+  while (index < tokens.length) {
+    if (!isAsideFigure(tokens[index])) {
+      index++;
+      continue;
+    }
+    const blockTokens: Tokens.Generic[] = [tokens[index]];
+    let end = index + 1;
+    while (end < tokens.length) {
+      const next = tokens[end];
+      if (next.type === "heading" || next.type === "imageGallery" || isAsideFigure(next)) break;
+      if (next.type === "paragraph") {
+        blockTokens.push(next);
+        end++;
+        continue;
+      }
+      if (next.type === "space") {
+        end++;
+        continue;
+      }
+      break;
+    }
+    if (blockTokens.length < 2) {
+      index++;
+      continue;
+    }
+    const asideBlock: PostAsideToken = {
+      type: "postAside",
+      raw: blockTokens.map((token) => token.raw).join("\n"),
+      blockTokens,
+    };
+    tokens.splice(index, end - index, asideBlock as unknown as Tokens.Generic);
+    index++;
+  }
 }
 
 function groupConsecutiveImages(tokens: Tokens.Generic[], dimensions: MediaDimensionMap): void {
@@ -188,10 +237,20 @@ function createMarked(dimensions: MediaDimensionMap): Marked {
           return renderGallery(token as unknown as GalleryToken);
         },
       },
+      {
+        name: "postAside",
+        renderer(token) {
+          const { blockTokens } = token as unknown as PostAsideToken;
+          const body = this.parser.parse(blockTokens);
+          return `<div class="post-aside-block">${body}</div>`;
+        },
+      },
     ],
     hooks: {
       processAllTokens(tokens) {
-        groupConsecutiveImages(tokens as Tokens.Generic[], dimensions);
+        const list = tokens as Tokens.Generic[];
+        wrapAsideBlocks(list);
+        groupConsecutiveImages(list, dimensions);
         return tokens;
       },
     },
@@ -203,14 +262,41 @@ function createMarked(dimensions: MediaDimensionMap): Marked {
         return `<pre><code class="language-${escapeAttribute(lang || "text")}">${escapeHtml(text)}</code></pre>`;
       },
       paragraph(token: Tokens.Paragraph) {
-        if (!paragraphImages(token)) return false;
-        return `<figure class="post-figure">${this.parser.parseInline(token.tokens)}</figure>`;
+        const images = paragraphImages(token);
+        if (!images) return false;
+        const aside = images.length === 1 && images[0].title === "aside";
+        const landscape =
+          images.length === 1 &&
+          !aside &&
+          images[0].href &&
+          (() => {
+            const size = dimensionsFor(images[0].href, dimensions);
+            return size ? size.width > size.height : false;
+          })();
+        const figureClass = aside
+          ? "post-figure post-figure--aside"
+          : landscape
+            ? "post-figure post-figure--landscape"
+            : "post-figure";
+        return `<figure class="${figureClass}">${this.parser.parseInline(token.tokens)}</figure>`;
       },
       image(token: Tokens.Image) {
         if (!token.href || !/^(https?:\/\/|\/)/i.test(token.href)) return escapeAttribute(token.text);
         const { href, text: alt, title } = token;
         const image = { href, alt, title, ...dimensionsFor(href, dimensions) };
-        return `<img class="post-image" ${imageAttributes(image)}>`;
+        const aside = title === "aside";
+        const landscape = !aside && image.width && image.height && image.width > image.height;
+        const sizes = aside
+          ? "(max-width: 40rem) 38vw, 12.5rem"
+          : landscape
+            ? "(max-width: 45rem) calc(100vw - 3rem), 42rem"
+            : "(max-width: 45rem) calc(100vw - 3rem), 42rem";
+        const imageClass = aside
+          ? "post-image post-image--aside"
+          : landscape
+            ? "post-image post-image--landscape"
+            : "post-image";
+        return `<img class="${imageClass}" ${imageAttributes(image, sizes)}>`;
       },
     },
   });
