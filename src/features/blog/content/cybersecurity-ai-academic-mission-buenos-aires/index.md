@@ -2,6 +2,7 @@
 uuid: 98973dba-0d11-4b9a-90a4-0d587c5cc4c1
 title: "Cybersecurity with AI: My Academic Mission in Buenos Aires"
 description: "A personal recap of my academic mission in Buenos Aires: SOC design, SIEM, threat modeling, incident response automation, and LLM security."
+image: google-android-mascot.avif
 status: published
 publishedAt: "2026-08-14"
 ---
@@ -20,9 +21,17 @@ The week was intense, and the format had a lot to do with it. Practical labs pus
 
 The itinerary also included workshops on Argentine culture, which added broader context beyond the classroom and made the study-abroad experience feel complete.
 
-## Visiting Google
+## Visiting Google's offices in Buenos Aires
 
-One of the highlights was visiting [Google](https://www.linkedin.com/company/google/) in Buenos Aires. We attended sessions on security in **GenAI and LLMs** and on building agents. Those conversations complemented what we had seen in class: the same technologies that help defenders analyze and automate also introduce new attack surfaces, and securing them requires thinking carefully about prompts, tools, permissions, and data boundaries.
+One of the highlights was visiting the [Google](https://www.linkedin.com/company/google/) offices in Buenos Aires. Being inside the building and hearing directly from specialists made the week feel less abstract: security in AI is not only a classroom topic, it is also part of how large teams build and operate real products.
+
+We attended sessions on **GenAI and LLM security** and on creating agents. Those conversations complemented what we had seen in class. The same technologies that help defenders analyze and automate also introduce new attack surfaces, and securing them means thinking carefully about prompts, tools, permissions, and data boundaries.
+
+![Posing next to the Android mascot inside Google's Buenos Aires office](google-android-mascot.avif)
+
+![Guest badge from the Google visit during the mission](google-guest-badge.avif)
+
+![Teammates working together on a laptop during the mission](mission-team-laptop.avif)
 
 ## What I take with me
 
