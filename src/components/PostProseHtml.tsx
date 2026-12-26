@@ -62,7 +62,7 @@ export function PostProseHtml({ html, renderMermaid }: PostProseHtmlProps) {
   return (
     <div
       ref={rootRef}
-      className="prose prose-neutral dark:prose-invert max-w-none text-base text-foreground leading-relaxed font-light flex flex-col gap-4"
+      className="prose prose-neutral dark:prose-invert max-w-none text-base text-foreground leading-relaxed font-light"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

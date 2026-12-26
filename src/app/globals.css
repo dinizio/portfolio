@@ -133,7 +133,10 @@
     margin-bottom: 0.25rem !important;
   }
   .prose h1 { font-size: 1.75rem !important; }
-  .prose h2 { font-size: 1.35rem !important; }
+  .prose h2 {
+    font-size: 1.35rem !important;
+    clear: both;
+  }
   .prose h3 { font-size: 1.15rem !important; }
   .prose h4 { font-size: 1rem !important; }
 
@@ -175,6 +178,49 @@
     max-width: min(100%, 42rem);
     padding: 0;
   }
+  .prose .post-aside-block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(9rem, 12.5rem);
+    column-gap: 1.25rem;
+    row-gap: 0.75rem;
+    align-items: start;
+    margin-block: 1rem 1.75rem !important;
+  }
+  .prose .post-aside-block > .post-figure--aside {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin-block: 0 !important;
+    margin-inline: 0 !important;
+    max-width: 100%;
+  }
+  .prose .post-aside-block > p {
+    grid-column: 1;
+    margin-top: 0 !important;
+  }
+  .prose .post-aside-block > p + p {
+    margin-top: 0.75rem !important;
+  }
+  .prose .post-figure--aside .post-image--aside {
+    max-height: min(50vh, 17.5rem);
+    margin-inline: 0;
+    width: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  @media (max-width: 40rem) {
+    .prose .post-aside-block {
+      grid-template-columns: 1fr;
+    }
+    .prose .post-aside-block > .post-figure--aside {
+      grid-column: 1;
+      grid-row: auto;
+      margin-inline: auto !important;
+      max-width: min(100%, 14rem);
+    }
+    .prose .post-aside-block > p {
+      grid-column: 1;
+    }
+  }
   .prose .mermaid {
     width: 100%;
     max-width: 100%;
@@ -196,6 +242,19 @@
     object-fit: contain;
     border-radius: 0.375rem;
     background: color-mix(in oklab, var(--foreground) 4%, transparent);
+  }
+  .prose .post-figure--landscape {
+    width: 100%;
+    max-width: min(100%, 42rem);
+    margin-inline: auto;
+  }
+  .prose .post-image--landscape {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    height: auto !important;
+    object-fit: initial !important;
+    background: transparent !important;
   }
   .prose .post-gallery {
     display: flex;
